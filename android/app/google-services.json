@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "367478867670",
+    "project_id": "jaytayer-v1",
+    "storage_bucket": "jaytayer-v1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:367478867670:android:15a2420e15a49e0f952b77",
+        "android_client_info": {
+          "package_name": "com.jaytayer.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCkiWNV_PdYcAtFvarq_HZK-KVJyJGJAs4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
