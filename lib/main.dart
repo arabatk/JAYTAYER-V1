@@ -45,7 +45,7 @@ class RoleSelectionScreen extends StatelessWidget {
   Widget build(BuildContext context) => Scaffold(
     body: SafeArea(child: ListView(padding: const EdgeInsets.all(24), children: [
       const SizedBox(height: 12),
-      ClipRRect(borderRadius: BorderRadius.circular(24), child: Image.asset('assets/images/bip_bip_mascot.png', height: 230, fit: BoxFit.cover)),
+      Container(height: 180, decoration: BoxDecoration(color: brandPurple.withValues(alpha: .08), borderRadius: BorderRadius.circular(24)), child: const Center(child: Icon(Icons.delivery_dining, size: 112, color: brandPurple))),
       const SizedBox(height: 20),
       const Text('JAYTAYER', textAlign: TextAlign.center, style: TextStyle(fontSize: 34, fontWeight: FontWeight.w900, letterSpacing: 1.5, color: ink)),
       const Text('Bip Bip • La livraison rapide à Oujda', textAlign: TextAlign.center, style: TextStyle(color: Colors.black54)),
