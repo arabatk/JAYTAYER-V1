@@ -24,6 +24,29 @@ jobs:
       - name: Generate Android project files
         run: flutter create --platforms=android --org com.jaytayer --project-name app .
 
+      - name: Configure installable release signing
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("android/app/build.gradle.kts")
+          if p.exists():
+              s = p.read_text()
+              marker = '    buildTypes {'
+              if marker not in s:
+                  raise SystemExit("Could not find buildTypes in build.gradle.kts")
+              s = s.replace(marker, marker + '\n        getByName("release") {\n            signingConfig = signingConfigs.getByName("debug")\n        }', 1)
+              p.write_text(s)
+          else:
+              p = Path("android/app/build.gradle")
+              s = p.read_text()
+              marker = '    buildTypes {'
+              if marker not in s:
+                  raise SystemExit("Could not find buildTypes in build.gradle")
+              s = s.replace(marker, marker + '\n        release {\n            signingConfig signingConfigs.debug\n        }', 1)
+              p.write_text(s)
+          PY
+
       - name: Install dependencies
         run: flutter pub get
 
@@ -33,8 +56,14 @@ jobs:
       - name: Run pricing tests
         run: flutter test test/pricing_test.dart
 
-      - name: Build release APK
+      - name: Build signed release APK
         run: flutter build apk --release
+
+      - name: Verify APK signature
+        run: |
+          APK=build/app/outputs/flutter-apk/app-release.apk
+          test -s "$APK"
+          jarsigner -verify "$APK"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
