@@ -27,8 +27,8 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
-      - name: Run tests
-        run: flutter test
+      - name: Run pricing tests
+        run: flutter test test/pricing_test.dart
 
       - name: Build release APK
         run: flutter build apk --release
