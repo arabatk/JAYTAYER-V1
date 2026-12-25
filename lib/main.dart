@@ -97,7 +97,15 @@ class _CustomerScreenState extends State<CustomerScreen> {
         const SizedBox(height: 12),
         TextField(controller: _destination, decoration: const InputDecoration(labelText: 'Adresse de destination', prefixIcon: Icon(Icons.location_on_outlined))),
         const SizedBox(height: 22), const _SectionTitle('Type de livraison'),
-        Wrap(spacing: 8, children: ['Colis', 'Documents', 'Achats', 'Repas'].map((v) => ChoiceChip(label: Text(v), selected: _type == v, onSelected: (_) => setState(() => _type = v)).toList()),
+        Wrap(
+          spacing: 8,
+          children: [
+            ChoiceChip(label: const Text('Colis'), selected: _type == 'Colis', onSelected: (_) => setState(() => _type = 'Colis')),
+            ChoiceChip(label: const Text('Documents'), selected: _type == 'Documents', onSelected: (_) => setState(() => _type = 'Documents')),
+            ChoiceChip(label: const Text('Achats'), selected: _type == 'Achats', onSelected: (_) => setState(() => _type = 'Achats')),
+            ChoiceChip(label: const Text('Repas'), selected: _type == 'Repas', onSelected: (_) => setState(() => _type = 'Repas')),
+          ],
+        ),
         const SizedBox(height: 22), const _SectionTitle('Distance estimée'),
         Text('${_distance.toStringAsFixed(1)} km', style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold, color: brandPurple)),
         Slider(value: _distance, min: 1, max: 30, divisions: 58, label: '${_distance.toStringAsFixed(1)} km', onChanged: (v) => setState(() => _distance = v)),
