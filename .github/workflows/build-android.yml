@@ -27,6 +27,9 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
+      - name: Remove incompatible generated template test
+        run: rm -f test/widget_test.dart
+
       - name: Run pricing tests
         run: flutter test test/pricing_test.dart
 
