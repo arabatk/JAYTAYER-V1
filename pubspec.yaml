@@ -1,7 +1,7 @@
 name: jaytayer_v1
-description: JAYTAYER Bip Bip delivery mobile app.
+description: JAYTAYER delivery app with purple bird mascot and Arabic branding.
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.0.1+2
 environment:
   sdk: '>=3.3.0 <4.0.0'
 dependencies:
