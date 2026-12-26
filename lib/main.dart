@@ -23,7 +23,7 @@ class JaytayerApp extends StatelessWidget {
   const JaytayerApp({super.key});
   @override
   Widget build(BuildContext context) => MaterialApp(
-    title: 'JAYTAYER – Bip Bip',
+    title: 'JAYTAYER – جاي طاير',
     debugShowCheckedModeBanner: false,
     theme: ThemeData(
       useMaterial3: true,
@@ -45,10 +45,10 @@ class RoleSelectionScreen extends StatelessWidget {
   Widget build(BuildContext context) => Scaffold(
     body: SafeArea(child: ListView(padding: const EdgeInsets.all(24), children: [
       const SizedBox(height: 12),
-      Container(height: 180, decoration: BoxDecoration(color: brandPurple.withValues(alpha: .08), borderRadius: BorderRadius.circular(24)), child: const Center(child: Icon(Icons.delivery_dining, size: 112, color: brandPurple))),
+      Container(height: 180, decoration: BoxDecoration(color: brandPurple.withValues(alpha: .08), borderRadius: BorderRadius.circular(24)), child: const Center(child: Icon(Icons.flutter_dash, size: 112, color: brandPurple))),
       const SizedBox(height: 20),
       const Text('JAYTAYER', textAlign: TextAlign.center, style: TextStyle(fontSize: 34, fontWeight: FontWeight.w900, letterSpacing: 1.5, color: ink)),
-      const Text('Bip Bip • La livraison rapide à Oujda', textAlign: TextAlign.center, style: TextStyle(color: Colors.black54)),
+      const Text('جاي طاير • La livraison rapide à Oujda', textAlign: TextAlign.center, style: TextStyle(color: Colors.black54)),
       const SizedBox(height: 32),
       const Text('Bienvenue !', style: TextStyle(fontSize: 23, fontWeight: FontWeight.bold)),
       const SizedBox(height: 8), const Text('Choisissez votre espace pour commencer.'), const SizedBox(height: 20),
